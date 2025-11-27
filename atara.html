@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Red GPON - Edificio ALTEZZA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Palette Definition - Vibrant Tech */
+        :root {
+            --bg-deep: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #d946ef;
+            --accent-yellow: #facc15;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+        }
+
+        /* Chart Container Utilities */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 4px;
+        }
+
+        /* Topology Diagram CSS - NO SVG */
+        .topology-line {
+            position: absolute;
+            background-color: #facc15; /* Fiber trunk color */
+            width: 4px;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            transform: translateX(-50%);
+            z-index: 0;
+            box-shadow: 0 0 10px #facc15;
+        }
+
+        .topology-node {
+            position: relative;
+            z-index: 10;
+            background-color: #1e293b;
+            border: 2px solid #06b6d4;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .topology-branch {
+            position: absolute;
+            height: 2px;
+            background-color: #d946ef;
+            top: 50%;
+            width: 40%;
+            z-index: 1;
+        }
+        
+        .branch-right {
+            right: 0;
+            left: 50%;
+        }
+    </style>
+    <!-- HTML Comment: Selected Palette: Vibrant Tech (Deep Slate, Cyan, Fuchsia, Yellow) -->
+    <!-- HTML Comment: Narrative Plan: Intro -> Architecture Diagram -> Material Estimates -> Distribution Logic -> Conclusion -->
+    <!-- HTML Comment: NO SVG Used. NO Mermaid JS Used. -->
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="w-full py-12 px-4 bg-gradient-to-b from-slate-900 to-slate-800 border-b border-slate-700 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <!-- Custom Logo Added Here -->
+            <!-- Image Logo from uploaded file -->
+            <img src="uploaded:Logo (2).png" alt="Energía & Networking Logo" class="h-16 w-auto mx-auto mb-4">
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+                PROYECTO ALTEZZA
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 font-light">
+                Diseño de Infraestructura de Fibra Óptica (GPON FTTH)
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+                <span class="px-4 py-1 rounded-full border border-cyan-500 text-cyan-400 text-sm font-semibold shadow-[0_0_10px_rgba(6,182,212,0.2)]">22 Niveles</span>
+                <span class="px-4 py-1 rounded-full border border-fuchsia-500 text-fuchsia-400 text-sm font-semibold shadow-[0_0_10px_rgba(217,70,239,0.2)]">~160 Unidades</span>
+                <span class="px-4 py-1 rounded-full border border-yellow-500 text-yellow-400 text-sm font-semibold shadow-[0_0_10px_rgba(250,204,21,0.2)]">Tecnología FTTH</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto p-6 grid grid-cols-1 md:grid-cols-12 gap-8 my-8">
+
+        <!-- Section 1: Introduction -->
+        <section class="md:col-span-12 bg-slate-800 rounded-2xl shadow-xl border border-slate-700 p-8">
+            <h2 class="text-2xl font-bold mb-4 text-white border-l-4 border-cyan-500 pl-4">Visión General del Proyecto</h2>
+            <p class="text-slate-300 leading-relaxed text-lg">
+                El edificio residencial <strong>ALTEZZA</strong> representa un desafío de alta densidad para la implementación de telecomunicaciones. Con una estructura vertical que abarca desde el Sótano 01 hasta el Nivel 21, el diseño de la red GPON (Gigabit Passive Optical Network) se centra en una arquitectura <strong>Punto-Multipunto</strong> eficiente. Este diseño minimiza el cableado activo mediante el uso estratégico de splitters pasivos, garantizando conectividad de alta velocidad para aproximadamente 160 unidades residenciales.
+            </p>
+        </section>
+
+        <!-- Section 2: Key Metrics (Big Numbers) -->
+        <!-- Goal: Inform -->
+        <div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Metric 1 -->
+            <div class="bg-slate-800 rounded-xl p-6 border-t-4 border-cyan-500 shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                <div class="text-5xl font-black text-white mb-2">22</div>
+                <div class="text-cyan-400 font-bold uppercase tracking-wide">Niveles Totales</div>
+                <p class="text-xs text-slate-400 mt-2">Sótano 01 a Nivel 21</p>
+            </div>
+            <!-- Metric 2 -->
+            <div class="bg-slate-800 rounded-xl p-6 border-t-4 border-fuchsia-500 shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                <div class="text-5xl font-black text-white mb-2">7</div>
+                <div class="text-fuchsia-400 font-bold uppercase tracking-wide">Puntos de Distribución</div>
+                <p class="text-xs text-slate-400 mt-2">Cajas de Splitter Principales</p>
+            </div>
+            <!-- Metric 3 -->
+            <div class="bg-slate-800 rounded-xl p-6 border-t-4 border-yellow-500 shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                <div class="text-5xl font-black text-white mb-2">2.5</div>
+                <div class="text-yellow-400 font-bold uppercase tracking-wide">Km de Fibra Estimada</div>
+                <p class="text-xs text-slate-400 mt-2">Troncal + Distribución + Drop</p>
+            </div>
+        </div>
+
+        <!-- Section 3: Architecture Diagram (CSS only) -->
+        <!-- Goal: Process/Flow - Showing the vertical nature of the building -->
+        <section class="md:col-span-5 bg-slate-800 rounded-2xl shadow-xl border border-slate-700 p-6 flex flex-col">
+            <h2 class="text-2xl font-bold mb-4 text-white border-l-4 border-yellow-500 pl-4">Topología Vertical</h2>
+            <p class="text-slate-400 mb-8 text-sm">
+                Representación esquemática de la columna vertebral (Riser) y los puntos de división. La señal viaja desde el Sótano (OLT) hacia arriba, ramificándose en niveles específicos.
+            </p>
+            
+            <div class="flex-grow relative py-4 px-4 bg-slate-900 rounded-xl overflow-hidden">
+                <!-- The Yellow Line (Troncal) -->
+                <div class="topology-line"></div>
+
+                <!-- Level 20 -->
+                <div class="relative mb-8 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 19-21</div>
+                    <div class="topology-node shadow-[0_0_15px_rgba(217,70,239,0.5)] border-fuchsia-500">20</div>
+                    <div class="w-1/3 pl-4 text-fuchsia-400 font-bold text-sm">Splitter 7</div>
+                </div>
+
+                <!-- Level 17 -->
+                <div class="relative mb-8 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 16-18</div>
+                    <div class="topology-node">17</div>
+                    <div class="w-1/3 pl-4 text-cyan-400 font-bold text-sm">Splitter 6</div>
+                </div>
+
+                <!-- Level 14 -->
+                <div class="relative mb-8 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 13-15</div>
+                    <div class="topology-node">14</div>
+                    <div class="w-1/3 pl-4 text-cyan-400 font-bold text-sm">Splitter 5</div>
+                </div>
+
+                <!-- Level 11 -->
+                <div class="relative mb-8 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 10-12</div>
+                    <div class="topology-node">11</div>
+                    <div class="w-1/3 pl-4 text-cyan-400 font-bold text-sm">Splitter 4</div>
+                </div>
+
+                <!-- Level 08 -->
+                <div class="relative mb-8 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 07-09</div>
+                    <div class="topology-node">08</div>
+                    <div class="w-1/3 pl-4 text-cyan-400 font-bold text-sm">Splitter 3</div>
+                </div>
+
+                <!-- Level 05 -->
+                <div class="relative mb-8 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 04-06</div>
+                    <div class="topology-node">05</div>
+                    <div class="w-1/3 pl-4 text-cyan-400 font-bold text-sm">Splitter 2</div>
+                </div>
+
+                <!-- Level 02 -->
+                <div class="relative mb-12 flex items-center justify-between z-10">
+                    <div class="w-1/3 text-right pr-4 text-slate-400 text-xs">Niv. 02-03</div>
+                    <div class="topology-node">02</div>
+                    <div class="w-1/3 pl-4 text-cyan-400 font-bold text-sm">Splitter 1</div>
+                </div>
+
+                <!-- Basement -->
+                <div class="relative flex items-center justify-center z-10 mt-4">
+                    <div class="bg-yellow-500 text-slate-900 font-bold px-6 py-2 rounded shadow-lg z-20">
+                        SÓTANO 01 (OLT)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Splitter Distribution Chart -->
+        <!-- Goal: Organize/Compare - Showing load per splitter -->
+        <section class="md:col-span-7 bg-slate-800 rounded-2xl shadow-xl border border-slate-700 p-8">
+            <h2 class="text-2xl font-bold mb-4 text-white border-l-4 border-fuchsia-500 pl-4">Distribución de Carga por Splitter</h2>
+            <p class="text-slate-300 mb-6">
+                Para mantener una señal óptica equilibrada, la arquitectura divide el edificio en 7 zonas de servicio. Cada splitter atiende un promedio de 3 pisos, excepto el primer nivel residencial.
+            </p>
+            <div class="chart-container">
+                <canvas id="splitterChart"></canvas>
+            </div>
+            <div class="mt-4 p-4 bg-slate-900 rounded-lg border border-slate-700">
+                <h4 class="text-cyan-400 font-bold text-sm mb-2">💡 Nota Técnica</h4>
+                <p class="text-xs text-slate-400">
+                    Cada caja de distribución principal (NAP) aloja splitters ópticos pasivos (ej. 1:16 o 1:32) para conectar hasta 24 usuarios por zona (8 usuarios x 3 pisos).
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 5: Cable Estimation Donut Chart -->
+        <!-- Goal: Compare - Part to Whole relationship of materials -->
+        <section class="md:col-span-6 bg-slate-800 rounded-2xl shadow-xl border border-slate-700 p-8">
+            <h2 class="text-2xl font-bold mb-4 text-white border-l-4 border-cyan-500 pl-4">Estimación de Fibra Óptica</h2>
+            <p class="text-slate-300 mb-6">
+                Análisis de la longitud total de cable requerida. La mayor parte del material se concentra en la "Última Milla" (Drop) dentro de los apartamentos.
+            </p>
+            <div class="chart-container">
+                <canvas id="fiberChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section 6: Technical Recommendations -->
+        <!-- Goal: Inform/Organize - List format -->
+        <section class="md:col-span-6 bg-slate-800 rounded-2xl shadow-xl border border-slate-700 p-8 flex flex-col justify-center">
+            <h2 class="text-2xl font-bold mb-6 text-white border-l-4 border-yellow-500 pl-4">Recomendaciones Técnicas</h2>
+            
+            <div class="space-y-4">
+                <div class="group p-4 bg-slate-900 rounded-xl hover:bg-slate-700 transition-colors border-l-4 border-cyan-500">
+                    <h3 class="font-bold text-cyan-400 text-lg mb-1">Presupuesto Óptico (OBL)</h3>
+                    <p class="text-sm text-slate-300">
+                        Confirmar el ratio de división (ej. 1:16 vs 1:32) para asegurar que la atenuación no supere los límites del receptor ONT en los pisos más altos.
+                    </p>
+                </div>
+
+                <div class="group p-4 bg-slate-900 rounded-xl hover:bg-slate-700 transition-colors border-l-4 border-fuchsia-500">
+                    <h3 class="font-bold text-fuchsia-400 text-lg mb-1">Cableado Riser</h3>
+                    <p class="text-sm text-slate-300">
+                        Se recomienda el uso de fibra pre-conectorizada vertical para reducir tiempos de empalme y puntos de falla en la troncal principal.
+                    </p>
+                </div>
+
+                <div class="group p-4 bg-slate-900 rounded-xl hover:bg-slate-700 transition-colors border-l-4 border-yellow-500">
+                    <h3 class="font-bold text-yellow-400 text-lg mb-1">Replanteo In-Situ</h3>
+                    <p class="text-sm text-slate-300">
+                        Las distancias horizontales (800m estimados) son conservadoras. Un replanteo físico es crítico para minimizar el desperdicio de bobinas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Final Conclusion -->
+        <section class="md:col-span-12 bg-gradient-to-r from-cyan-900 to-slate-900 rounded-2xl shadow-xl border border-cyan-800 p-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Conclusión del Diseño</h2>
+            <p class="text-lg text-cyan-100 max-w-3xl mx-auto">
+                La arquitectura propuesta para <strong>ALTEZZA</strong> ofrece un balance óptimo entre coste y rendimiento. La centralización de 7 nodos de distribución reduce la complejidad del cableado vertical, facilitando el mantenimiento y futuras expansiones de la red.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-slate-500 text-sm border-t border-slate-800 mt-8">
+        <p>Generado a partir de documentación técnica del proyecto ALTEZZA (Nov 2025).</p>
+        <p class="mt-2">Visualización de Datos para Infraestructura GPON.</p>
+    </footer>
+
+    <script>
+        // --- UTILITY: Label Wrapping Logic (16 char limit) ---
+        function wrapLabels(labels) {
+            return labels.map(label => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = words[0];
+
+                    for (let i = 1; i < words.length; i++) {
+                        if ((currentLine + " " + words[i]).length <= 16) {
+                            currentLine += " " + words[i];
+                        } else {
+                            lines.push(currentLine);
+                            currentLine = words[i];
+                        }
+                    }
+                    lines.push(currentLine);
+                    return lines;
+                }
+                return label;
+            });
+        }
+
+        // --- UTILITY: Common Tooltip Config ---
+        const commonTooltipPlugin = {
+            tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                titleColor: '#fff',
+                bodyColor: '#cbd5e1',
+                borderColor: '#06b6d4',
+                borderWidth: 1,
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Inter';
+
+        // --- CHART 1: Splitter Distribution (Bar Chart) ---
+        // Justification: Compares distinct categories (Splitter Levels) and their attributes (Floors Served).
+        const splitterCtx = document.getElementById('splitterChart').getContext('2d');
+        const splitterData = {
+            labels: wrapLabels([
+                'Nivel 02 (Sótano-03)', 
+                'Nivel 05 (04-06)', 
+                'Nivel 08 (07-09)', 
+                'Nivel 11 (10-12)', 
+                'Nivel 14 (13-15)', 
+                'Nivel 17 (16-18)', 
+                'Nivel 20 (19-21)'
+            ]),
+            datasets: [{
+                label: 'Pisos Servidos',
+                data: [2, 3, 3, 3, 3, 3, 3], // Level 02 serves 2 floors, others serve 3
+                backgroundColor: [
+                    'rgba(6, 182, 212, 0.6)', // Cyan
+                    'rgba(217, 70, 239, 0.6)', // Fuchsia
+                    'rgba(217, 70, 239, 0.6)',
+                    'rgba(217, 70, 239, 0.6)',
+                    'rgba(217, 70, 239, 0.6)',
+                    'rgba(217, 70, 239, 0.6)',
+                    'rgba(250, 204, 21, 0.6)'  // Yellow top
+                ],
+                borderColor: [
+                    '#06b6d4',
+                    '#d946ef',
+                    '#d946ef',
+                    '#d946ef',
+                    '#d946ef',
+                    '#d946ef',
+                    '#facc15'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(splitterCtx, {
+            type: 'bar',
+            data: splitterData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y', // Horizontal bar to accommodate level names
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: '#334155' },
+                        title: { display: true, text: 'Cantidad de Pisos Servidos' }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    ...commonTooltipPlugin
+                }
+            }
+        });
+
+        // --- CHART 2: Fiber Estimation (Doughnut Chart) ---
+        // Justification: Shows the proportion of different cable types needed for the project.
+        const fiberCtx = document.getElementById('fiberChart').getContext('2d');
+        const fiberData = {
+            labels: wrapLabels(['Troncal Vertical (Riser)', 'Distribución Horizontal', 'Cable Drop (Última Milla)']),
+            datasets: [{
+                data: [80, 800, 1600], // Estimated meters
+                backgroundColor: [
+                    '#facc15', // Yellow for backbone
+                    '#d946ef', // Purple for distribution
+                    '#06b6d4'  // Cyan for drop (most abundant)
+                ],
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        };
+
+        new Chart(fiberCtx, {
+            type: 'doughnut',
+            data: fiberData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#e2e8f0', usePointStyle: true }
+                    },
+                    ...commonTooltipPlugin
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
